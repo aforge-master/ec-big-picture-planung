@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENERCON - Digitale End-to-End Projektsteuerung</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (CDN for Prototyping) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config for ENERCON CI -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'enercon-green': '#007A70',
+                        'enercon-green-80': '#33958D',
+                        'enercon-green-20': '#E6F2F1',
+                        'enercon-red': '#FF2B5E',
+                        'enercon-bright': '#11BE8C',
+                        'enercon-dark': '#1C4050'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar to match CI */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #E6F2F1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #007A70;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1C4050;
+        }
+
+        .stage-card {
+            transition: all 0.3s ease;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stage-card.active {
+            border: 2px solid #007A70;
+            background-color: #E6F2F1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-enercon-dark font-sans min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b-4 border-enercon-green sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="Pics/ENERCON_logo.png" alt="ENERCON Logo" class="h-10 w-auto">
+            </div>
+            <div class="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+                Big Picture
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Intro Section -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-4">Digitale End-to-End Projektsteuerung</h2>
+            <p class="text-lg text-gray-700 max-w-3xl">
+                Das neue digitale Nervensystem von Enercon. Ein durchgängiges, datengetriebenes Planungs- und
+                Steuerungsmodell von der Produktentwicklung (WRD) bis zur globalen Steuerung – weg von manuellen,
+                fragmentierten Tools hin zu einer automatisierten Echtzeit-Wahrheit.
+            </p>
+        </section>
+
+        <!-- The 3 Stages Interactive Overview -->
+        <section class="mb-12">
+            <!-- Overview Image -->
+            <div class="flex justify-center mb-8">
+                <img src="Pics/unnamed.png" alt="Big Picture Übersicht" class="w-full max-w-4xl h-auto object-contain">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Stufe 1 -->
+                <button onclick="showStageDetails(1)" id="btn-stage-1"
+                    class="stage-card active bg-white p-6 rounded-lg shadow border border-gray-200 text-left focus:outline-none focus:ring-2 focus:ring-enercon-green">
+                    <div class="text-sm font-bold text-enercon-bright uppercase mb-2">Stufe I</div>
+                    <h3 class="text-xl font-bold text-enercon-dark mb-2">Generik / Prozessbaukasten</h3>
+                    <p class="text-gray-600 text-sm">Wiederverwendbarer Standardbaukasten für alle Anlagen (MBOM,
+                        Flowcharts).</p>
+                </button>
+
+                <!-- Stufe 2 -->
+                <button onclick="showStageDetails(2)" id="btn-stage-2"
+                    class="stage-card bg-white p-6 rounded-lg shadow border border-gray-200 text-left focus:outline-none focus:ring-2 focus:ring-enercon-green">
+                    <div class="text-sm font-bold text-enercon-green-80 uppercase mb-2">Stufe II</div>
+                    <h3 class="text-xl font-bold text-enercon-dark mb-2">Projektspezifische Planung</h3>
+                    <p class="text-gray-600 text-sm">Automatisierte Übersetzung in Regionen-Netzpläne (PTS/SAP) in
+                        Echtzeit.</p>
+                </button>
+
+                <!-- Stufe 3 -->
+                <button onclick="showStageDetails(3)" id="btn-stage-3"
+                    class="stage-card bg-white p-6 rounded-lg shadow border border-gray-200 text-left focus:outline-none focus:ring-2 focus:ring-enercon-green">
+                    <div class="text-sm font-bold text-enercon-green uppercase mb-2">Stufe III</div>
+                    <h3 class="text-xl font-bold text-enercon-dark mb-2">Weltenplanung / IBP</h3>
+                    <p class="text-gray-600 text-sm">Globale Steuerung, KI-Forecasts & Cashflow-Planung ("Plantafel
+                        Welt").</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Dynamic Details Section -->
+        <section id="details-section" class="bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden">
+            <!-- Content injected via JS -->
+        </section>
+
+        <!-- PM & Orchestration Warnings (Dennis' Focus) -->
+        <section class="mt-12 bg-enercon-green-20 border-l-4 border-enercon-red p-6 rounded-r-lg">
+            <h3 class="text-lg font-bold text-enercon-dark flex items-center gap-2 mb-3">
+                <svg class="w-6 h-6 text-enercon-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
+                </svg>
+                PM / Orchestration Risks (Change Management)
+            </h3>
+            <ul class="list-disc pl-5 text-enercon-dark space-y-2">
+                <li><strong>Flexibilitätsverlust:</strong> Die strikte Einhaltung des generischen Standardbaukastens
+                    (Stufe 1) wird in den Regionen auf massiven Widerstand stoßen ("Unsere Projekte sind speziell").
+                    Ohne hartes Management-Commitment entstehen Schatten-Excel-Listen.</li>
+                <li><strong>Datenqualität im DCS:</strong> Das Echtzeit-Modell in Stufe 2 funktioniert nur, wenn
+                    Störungen und Claims <em>sofort</em> und fehlerfrei über das DCS rückgemeldet werden. Ein
+                    technischer Workflow erzwingt noch keine Disziplin auf der Baustelle.</li>
+                <li><strong>Angst vor Personalabbau:</strong> Die Automatisierung der Netzplanpflege wird Ängste bei
+                    Planung/Dispo schüren. Proaktive Kommunikation über die neue Rolle (vom Dateneingeber zum
+                    Steuerer/Analysten) ist zwingend.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script>
+        // Data for the 3 stages based on provided documents
+        const stagesData = {
+            1: {
+                title: "Stufe 1: Generik / Prozessbaukasten (Global PM)",
+                colorClass: "text-enercon-bright",
+                bgClass: "bg-enercon-bright/10",
+                description: "Ziel ist ein vollständiger, wiederverwendbarer Standardbaukasten für alle Anlagen. Die Prozesslogik baut sich deduktiv auf: Gewerk → Baugruppe → Arbeitspaket → Prozess → Step.",
+                inputs: ["MBOM (Manufacturing Bill of Materials) / EBOM", "Teamcenter Daten"],
+                outputs: ["Generische Flowcharts", "Target Times (TT)", "Scope of Work", "Bill of Equipment", "Standardisierte Manpower-Pläne"],
+                details: "In dieser Phase werden Teamgrößen, Qualifikationen sowie der exakte Equipment- und Kranbedarf (inkl. generischer Kranstellflächen) definiert. Aufbauanleitungen (EWI) werden direkt mit Prozessschritten verknüpft."
+            },
+            2: {
+                title: "Stufe 2: Projektspezifische Planung (Region)",
+                colorClass: "text-enercon-green-80",
+                bgClass: "bg-enercon-green-80/10",
+                description: "Automatisierte Projektplanung, welche die manuelle Netzplanpflege überflüssig macht. Die Generik aus Stufe 1 wird in einen Netzplan 2.0 übersetzt.",
+                inputs: ["Generische Flowcharts (aus Stufe 1)", "DCS-Rückmeldungen (Störungen, Claims)", "Projektspezifische Faktoren (Genehmigungen, Kundenauflagen)"],
+                outputs: ["Netzplan 2.0 (PTS/SAP)", "Projektspezifische Installationsstrategie", "Echtzeit-Ressourcenplanung (Krane, Material)"],
+                details: "Hier fließen Realität und Planung zusammen. Es entsteht eine Planung in Echtzeit, die Ressourcen, Kranlinien und Material steuert. Der Fertigstellungsgrad sowie Störungen werden kontinuierlich zurückgemeldet und verarbeitet."
+            },
+            3: {
+                title: "Stufe 3: Weltenplanung / IBP (Enercon Welt)",
+                colorClass: "text-enercon-green",
+                bgClass: "bg-enercon-green/10",
+                description: "Transparente, globale Unternehmenssteuerung. Aggregation aller weltweiten Projekte und Ressourcen auf einer 'Plantafel Welt'.",
+                inputs: ["Alle globalen PTS-Netzpläne (aus Stufe 2)", "Fertigstellungsgrade & Verzüge"],
+                outputs: ["KI-gestützte Forecasts", "Engpassanalysen (Teams, Krane, Equipment)", "Produktionsbedarfe", "Cashflow & Working Capital Plan"],
+                details: "Fokus auf finanzielle und operative Gesamtsteuerung. Es werden definierte Freeze-Zyklen (monatlich/quartalsweise) angewendet, um stabile Reporting-Basen zu schaffen und Material-/Produktionsbedarfe zu triggern."
+            }
+        };
+
+        // DOM Elements
+        const detailsSection = document.getElementById('details-section');
+
+        // Render Function
+        function showStageDetails(stageId) {
+            // Update Active States for Buttons
+            document.querySelectorAll('.stage-card').forEach(card => card.classList.remove('active'));
+            document.getElementById(`btn-stage-${stageId}`).classList.add('active');
+
+            const data = stagesData[stageId];
+
+            // Build HTML
+            const html = `
+                <div class="p-8 ${data.bgClass} border-b border-gray-200">
+                    <h2 class="text-2xl font-bold ${data.colorClass}">${data.title}</h2>
+                    <p class="mt-2 text-gray-700">${data.description}</p>
+                </div>
+                <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-8 bg-white">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Input & Tech</h4>
+                        <ul class="space-y-3">
+                            ${data.inputs.map(input => `
+                                <li class="flex items-start gap-2 text-gray-700">
+                                    <svg class="w-5 h-5 text-enercon-green mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                    ${input}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Output & Ergebnisse</h4>
+                        <ul class="space-y-3">
+                            ${data.outputs.map(output => `
+                                <li class="flex items-start gap-2 text-gray-700">
+                                    <svg class="w-5 h-5 text-enercon-green mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    ${output}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 border-t border-gray-200">
+                    <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Prozess-Details</h4>
+                    <p class="text-gray-700 leading-relaxed">${data.details}</p>
+                </div>
+            `;
+
+            detailsSection.innerHTML = html;
+        }
+
+        // Initialize with Stage 1
+        showStageDetails(1);
+    </script>
+</body>
+
+</html>
